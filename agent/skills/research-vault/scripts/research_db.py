@@ -1,17 +1,38 @@
 #!/usr/bin/env python3
 import argparse
+import hashlib
 import html
+import mimetypes
 import os
 import re
 import sys
 from html.parser import HTMLParser
+from typing import NamedTuple
+import boto3
 import psycopg
 import requests
+from botocore.config import Config
+from botocore.exceptions import BotoCoreError, ClientError
+from dotenv import find_dotenv, load_dotenv
 from pgvector.psycopg import register_vector
 
-DB_URL = os.environ.get("NEON_DATABASE_URL") or os.environ.get("DATABASE_URL")
+# Written by `neon deploy` / `neon env pull`. Variables already set in the shell win.
+for _env_file in (".env.local", ".env"):
+    load_dotenv(find_dotenv(_env_file, usecwd=True))
+
 OLLAMA_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 EMBED_MODEL = os.environ.get("OLLAMA_EMBED_MODEL", "nomic-embed-text")
+# Must match a bucket declared in neon.ts.
+SOURCE_BUCKET = os.environ.get("RESEARCH_BUCKET", "uploads")
+STORAGE_VARS = ("AWS_ENDPOINT_URL_S3", "AWS_REGION", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY")
+
+
+class Source(NamedTuple):
+    """An original document: raw bytes for object storage, text for embedding."""
+
+    body: bytes
+    content_type: str
+    text: str
 
 
 class _TextExtractor(HTMLParser):
@@ -47,23 +68,68 @@ class _TextExtractor(HTMLParser):
         return raw.strip()
 
 
-def fetch_url_text(url: str, max_chars: int = 120_000) -> str:
-    """Fetch a URL and extract clean readable text."""
+def fetch_url(url: str, max_chars: int = 120_000) -> Source:
+    """Fetch a URL, keeping the original bytes alongside clean readable text."""
     headers = {
         "User-Agent": "Mozilla/5.0 (compatible; ResearchVaultBot/1.0)"
     }
     resp = requests.get(url, headers=headers, timeout=25)
     resp.raise_for_status()
-    content_type = resp.headers.get("Content-Type", "").lower()
+    content_type = resp.headers.get("Content-Type", "")
 
-    if "text/html" in content_type or "<html" in resp.text[:500].lower():
+    if "text/html" in content_type.lower() or "<html" in resp.text[:500].lower():
         parser = _TextExtractor()
         parser.feed(resp.text)
         text = parser.get_text()
     else:
         text = resp.text.strip()
 
-    return text[:max_chars]
+    return Source(resp.content, content_type or "application/octet-stream", text[:max_chars])
+
+
+def load_file(path: str) -> Source:
+    with open(path, "rb") as f:
+        body = f.read()
+    content_type = mimetypes.guess_type(path)[0] or "text/plain"
+    text = body.decode("utf-8").replace("\r\n", "\n").strip()
+    return Source(body, content_type, text)
+
+
+def get_storage():
+    """S3 client for the Neon branch's object storage."""
+    missing = [name for name in STORAGE_VARS if not os.environ.get(name)]
+    if missing:
+        sys.exit(f"Error: object storage is not configured; missing {', '.join(missing)}. Run `neon env pull`.")
+    return boto3.client(
+        "s3",
+        endpoint_url=os.environ["AWS_ENDPOINT_URL_S3"],
+        region_name=os.environ["AWS_REGION"],
+        aws_access_key_id=os.environ["AWS_ACCESS_KEY_ID"],
+        aws_secret_access_key=os.environ["AWS_SECRET_ACCESS_KEY"],
+        # Neon only supports SigV4 and path-style addressing.
+        config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),
+    )
+
+
+def source_key_for(url: str) -> str:
+    """One object per URL, so saving a URL again replaces its archived copy."""
+    return f"research/{hashlib.sha256(url.encode()).hexdigest()}"
+
+
+def archive_source(url: str, source: Source) -> str:
+    key = source_key_for(url)
+    storage = get_storage()
+    try:
+        storage.put_object(Bucket=SOURCE_BUCKET, Key=key, Body=source.body, ContentType=source.content_type)
+    except (BotoCoreError, ClientError) as exc:
+        sys.exit(f"Error: could not archive source to bucket '{SOURCE_BUCKET}': {exc}")
+    return key
+
+
+def presign_source(key: str, expires_in: int) -> str:
+    return get_storage().generate_presigned_url(
+        "get_object", Params={"Bucket": SOURCE_BUCKET, "Key": key}, ExpiresIn=expires_in
+    )
 
 
 def chunk_text(text: str, chunk_size: int = 1600, overlap: int = 250) -> list[str]:
@@ -122,12 +188,36 @@ def get_embeddings(texts: list[str]) -> list[list[float]]:
 
 
 def get_conn():
-    if not DB_URL:
-        print("Error: NEON_DATABASE_URL is not set.", file=sys.stderr)
-        sys.exit(1)
-    conn = psycopg.connect(DB_URL)
+    """Open a pooled connection, creating or upgrading the schema first if needed."""
+    override = os.environ.get("NEON_DATABASE_URL")
+    db_url = override or os.environ.get("DATABASE_URL")
+    if not db_url:
+        sys.exit("Error: DATABASE_URL is not set. Run `neon env pull`.")
+    # Neon recommends a direct connection for DDL. NEON_DATABASE_URL may name another
+    # database, so never pair it with this project's unpooled URL.
+    ddl_url = override or os.environ.get("DATABASE_URL_UNPOOLED") or db_url
+
+    conn = psycopg.connect(db_url)
+    if not schema_ready(conn):
+        with psycopg.connect(ddl_url) as ddl_conn:
+            init_schema(ddl_conn)
     register_vector(conn)
     return conn
+
+
+def schema_ready(conn) -> bool:
+    """True once init_schema has run; it commits atomically, so its last addition is enough."""
+    row = conn.execute(
+        """
+        SELECT EXISTS (
+            SELECT 1 FROM pg_attribute
+            WHERE attrelid = to_regclass('saved_research')
+              AND attname = 'source_key' AND NOT attisdropped
+        );
+        """
+    ).fetchone()
+    conn.commit()
+    return row[0]
 
 
 def init_schema(conn):
@@ -194,21 +284,23 @@ def init_schema(conn):
             ON research_chunks USING gin (fts_doc);
             """
         )
+        # Object storage key of the archived original; NULL for takeaways-only saves.
+        cur.execute("ALTER TABLE saved_research ADD COLUMN IF NOT EXISTS source_key TEXT;")
     conn.commit()
 
 
 def save_item(args):
-    raw_page_text = None
+    source = None
     if args.file:
-        with open(args.file, "r", encoding="utf-8") as f:
-            raw_page_text = f.read().strip()
+        source = load_file(args.file)
     elif args.fetch:
         try:
             print(f"Fetching full content from {args.url}...")
-            raw_page_text = fetch_url_text(args.url)
+            source = fetch_url(args.url)
         except Exception as exc:
             print(f"Warning: Could not fetch URL ({exc}); saving takeaways only.", file=sys.stderr)
 
+    raw_page_text = source.text if source else None
     summary_doc = f"search_document: Title: {args.title}\nTags: {args.tags}\nTakeaways: {args.takeaways}"
     chunks = chunk_text(raw_page_text, chunk_size=args.chunk_size, overlap=args.chunk_overlap) if raw_page_text else []
     chunk_docs = [f"search_document: {args.title} (Part {i + 1})\n{c}" for i, c in enumerate(chunks)]
@@ -217,23 +309,26 @@ def save_item(args):
     summary_embedding = all_embeddings[0]
     chunk_embeddings = all_embeddings[1:]
 
+    # Upload before the insert so a row never points at an object that does not exist.
+    source_key = archive_source(args.url, source) if source else None
+
     with get_conn() as conn:
-        init_schema(conn)
         with conn.cursor() as cur:
             cur.execute(
                 """
-                INSERT INTO saved_research (url, title, topic_tags, key_takeaways, full_text, embedding, saved_at)
-                VALUES (%s, %s, %s, %s, %s, %s, NOW())
+                INSERT INTO saved_research (url, title, topic_tags, key_takeaways, full_text, source_key, embedding, saved_at)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, NOW())
                 ON CONFLICT (url) DO UPDATE SET
                     title = EXCLUDED.title,
                     topic_tags = EXCLUDED.topic_tags,
                     key_takeaways = EXCLUDED.key_takeaways,
                     full_text = COALESCE(EXCLUDED.full_text, saved_research.full_text),
+                    source_key = COALESCE(EXCLUDED.source_key, saved_research.source_key),
                     embedding = EXCLUDED.embedding,
                     saved_at = NOW()
                 RETURNING id;
                 """,
-                (args.url, args.title, args.tags, args.takeaways, raw_page_text, summary_embedding),
+                (args.url, args.title, args.tags, args.takeaways, raw_page_text, source_key, summary_embedding),
             )
             research_id = cur.fetchone()[0]
 
@@ -250,14 +345,25 @@ def save_item(args):
         conn.commit()
 
     chunk_msg = f" + {len(chunks)} embedded page chunks" if chunks else ""
-    print(f"Saved to Neon research vault: {args.title} ({args.url}){chunk_msg}")
+    source_msg = " + archived original" if source_key else ""
+    print(f"Saved to Neon research vault: {args.title} ({args.url}){chunk_msg}{source_msg}")
+
+
+def show_source(args):
+    """Print a temporary download link for the archived original of a saved URL."""
+    with get_conn() as conn:
+        row = conn.execute("SELECT source_key FROM saved_research WHERE url = %s;", (args.url,)).fetchone()
+    if row is None:
+        sys.exit(f"Error: {args.url} is not in the vault.")
+    if row[0] is None:
+        sys.exit(f"Error: {args.url} has no archived original; save it again with --fetch or --file.")
+    print(presign_source(row[0], args.expires_in))
 
 
 def search_items(args):
     query_embedding = get_embeddings([f"search_query: {args.query}"])[0]
 
     with get_conn() as conn:
-        init_schema(conn)
         with conn.cursor() as cur:
             cur.execute(
                 """
@@ -401,6 +507,11 @@ if __name__ == "__main__":
     p_search.add_argument("--semantic-weight", type=float, default=1.0, help="Weight for pgvector semantic rank")
     p_search.add_argument("--keyword-weight", type=float, default=1.0, help="Weight for tsvector keyword rank")
     p_search.set_defaults(func=search_items)
+
+    p_source = sub.add_parser("source", help="Print a temporary download link for an archived original")
+    p_source.add_argument("url")
+    p_source.add_argument("--expires-in", type=int, default=3600, help="Link lifetime in seconds")
+    p_source.set_defaults(func=show_source)
 
     args = parser.parse_args()
     args.func(args)

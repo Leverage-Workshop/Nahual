@@ -36,15 +36,22 @@ ollama pull nomic-embed-text
 1. Install the required Python packages:
 
 ```bash
-uv pip install "psycopg[binary]" pgvector requests
+uv pip install "psycopg[binary]" pgvector requests boto3 python-dotenv
 # Or with pip:
-# pip install "psycopg[binary]" pgvector requests
+# pip install "psycopg[binary]" pgvector requests boto3 python-dotenv
+# In this repo, `uv sync` installs the locked versions instead.
 ```
 
-2. Set your Neon database connection string and Ollama settings in your environment (`.env`, `~/.bashrc`, or `~/.zshrc`):
+2. Provision Neon and pull its credentials. `neon deploy` creates the bucket declared in `neon.ts` and writes `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and the `AWS_*` storage variables to `.env.local`, which the script loads automatically (keep that file out of git):
 
 ```bash
-export NEON_DATABASE_URL="postgresql://user:password@ep-your-project.us-east-2.aws.neon.tech/neondb?sslmode=require"
+neon deploy
+```
+
+Optional overrides, shown with their defaults. `NEON_DATABASE_URL`, if set, takes precedence over `DATABASE_URL`:
+
+```bash
+export RESEARCH_BUCKET="uploads"
 export OLLAMA_BASE_URL="http://localhost:11434"
 export OLLAMA_EMBED_MODEL="nomic-embed-text"
 ```
@@ -74,7 +81,7 @@ ln -s ../../agent/skills/research-vault .claude/skills/research-vault
 
 ```bash
 # 1. Save a curated finding AND fetch/chunk/embed the full webpage
-python3 agent/skills/research-vault/scripts/research_db.py save \
+uv run python agent/skills/research-vault/scripts/research_db.py save \
   --url "https://neon.tech/docs/extensions/pgvector" \
   --title "Neon pgvector Documentation" \
   --tags "neon,postgres,pgvector,rag" \
@@ -82,5 +89,5 @@ python3 agent/skills/research-vault/scripts/research_db.py save \
   --fetch
 
 # 2. Run hybrid RAG search across both curated takeaways and full-page chunks
-python3 agent/skills/research-vault/scripts/research_db.py search "how to create an HNSW cosine index in serverless postgres"
+uv run python agent/skills/research-vault/scripts/research_db.py search "how to create an HNSW cosine index in serverless postgres"
 ```

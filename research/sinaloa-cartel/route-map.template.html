@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documented Sinaloa Cartel routes</title>
+<style>
+:root{color-scheme:light dark;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#dedede;--sea:#eef2f5;--land:#fff;--border:#b9bfc4;--state:#e3e6e8;
+--f-Zambada:#257de0;--f-Chapitos:#f47230;--f-old:#00b894;--f-other:#6f6f6f;--focus:#257de0}
+@media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a5a5a5;--line:#383838;--sea:#101418;--land:#1f2326;--border:#525a61;--state:#30363b;
+--f-Zambada:#338ced;--f-Chapitos:#e76624;--f-old:#00a888;--f-other:#9c9c9c;--focus:#338ced}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:1600px;margin:0 auto;padding:0 20px}header{padding-top:20px}
+h1{font-size:26px;margin:0 0 4px;text-wrap:balance}header p{margin:0;max-width:80ch;color:var(--ink2)}
+.bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:10px 0}
+label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;min-height:28px}
+select,.btn{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 10px;min-height:32px;cursor:pointer}
+.sw{width:22px;height:0;border-top:3px solid var(--c);display:inline-block}
+.key{color:var(--ink2);font-size:13.5px;margin-top:0}.key span{display:inline-flex;gap:6px;align-items:center}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;padding-bottom:30px}
+#mapbox{position:relative;height:max(520px,calc(100vh - 250px));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sea)}
+#map{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#map.drag{cursor:grabbing}
+#land{fill:var(--land);stroke:var(--border)}#states{fill:none;stroke:var(--state)}#land,#states{stroke-width:1;vector-effect:non-scaling-stroke}
+.edge{fill:none;stroke-width:2.2;opacity:.8;pointer-events:none}.hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
+.arrow{stroke:none;opacity:.9;pointer-events:none}.off{opacity:.1}.edge.on{stroke-width:3.6;opacity:1}
+.pt{cursor:pointer}.pt .dot{fill:var(--ink);stroke:var(--surface);stroke-width:2}.pt .area{fill:var(--surface);fill-opacity:.55;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 2}
+.pt .plan{fill:var(--surface);stroke:var(--ink);stroke-width:2}.pt .pay{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}.pt .pn{fill:var(--surface);font-size:10px;font-weight:700;text-anchor:middle}
+.pt .ring{fill:none;stroke:var(--focus);stroke-width:3}.pt:focus{outline:none}.pt:focus-visible .foc{stroke:var(--focus);stroke-width:3}.foc{fill:transparent;stroke:none}
+.lb{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.tools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.tools .btn{width:38px;height:38px;padding:0;font-size:20px}
+.views{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;right:60px}.views .btn{font-size:13.5px}
+.credit{position:absolute;left:10px;bottom:6px;font-size:11.5px;color:var(--ink2)}
+#panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;height:max(520px,calc(100vh - 250px));overflow:auto}
+#panel h2{font-size:18px;margin:0 0 2px}#panel h3{font-size:14px;margin:14px 0 4px}#panel p{margin:4px 0}.sub{color:var(--ink2);font-size:13.5px}
+.item{display:flex;gap:9px;width:100%;text-align:left;font:inherit;font-size:14px;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 4px;cursor:pointer;align-items:baseline}
+.item:hover{background:var(--page)}.item .sw{flex:none;transform:translateY(-4px)}.item small{display:block;color:var(--ink2)}
+ol,#panel ul{margin:4px 0;padding-left:20px}#panel li{margin-bottom:7px}#panel small{color:var(--ink2);display:block}
+:is(.btn,select,input,.item,a,#map,#panel,.scroll):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:30px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+a{color:var(--focus)}[hidden]{display:none!important}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}#mapbox{height:66vh;min-height:420px}#panel{height:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1>Documented Sinaloa Cartel routes</h1>
+<p>Historical routes from court records, government reports, and press. Lines join places in the order a source names them. They don't follow real roads, flights, or sea lanes, and they don't show what is used today.</p>
+<div class="bar">
+<label>Period <select id="period"><option value="in">2016–2024</option><option value="old">Before 2016</option><option value="all">All</option></select></label>
+<label>Confidence <select id="conf"><option value="1">All</option><option value="2">Medium and high</option><option value="3">High only</option></select></label>
+<span id="sides" class="bar" role="group" aria-label="Side" style="margin:0"></span>
+<label><input type="checkbox" id="pay" checked> Payoffs</label>
+<button class="btn" id="view" aria-pressed="false">Show as table</button>
+</div>
+<div class="bar key">
+<span><i class="sw" style="--c:currentColor"></i>high confidence</span><span><i class="sw" style="--c:currentColor;border-top-style:dashed"></i>medium</span><span><i class="sw" style="--c:currentColor;border-top-style:dotted"></i>low</span>
+<span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="currentColor"/></svg>city</span>
+<span><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/></svg>wider area</span>
+<span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>planned, not reached</span>
+<span><svg width="16" height="16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="currentColor"/></svg>number of payoff records</span>
+</div>
+</header>
+<main>
+<div class="layout" id="mapview">
+<div id="mapbox"><svg id="map" tabindex="0" role="group" aria-label="Map of routes. Arrow keys move it, plus and minus zoom."><g id="base"><path id="land"/><path id="states"/></g><g id="edges"></g><g id="points"></g><g id="labels"></g></svg>
+<div class="views" id="views"></div><div class="tools"><button class="btn" id="zin" aria-label="Zoom in">+</button><button class="btn" id="zout" aria-label="Zoom out">−</button></div>
+<div class="credit">Outlines: Natural Earth</div></div>
+<div id="panel" tabindex="0" aria-label="Details"></div>
+</div>
+<div class="scroll" id="tableview" tabindex="0" aria-label="Table of waypoints" hidden></div>
+</main>
+<script>
+const D=__DATA__;
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const RANK={low:1,medium:2,high:3},DASH={high:"",medium:"9 5",low:"2 5"};
+const SIDES=[["Zambada","Zambada","--f-Zambada"],["Chapitos","Chapitos","--f-Chapitos"],["Guzmán/federation","Guzmán, before 2016","--f-old"],["other","Shared or not stated","--f-other"]];
+const sideOf=f=>SIDES.some(s=>s[0]===f)?f:"other",colorOf=f=>`var(${SIDES.find(s=>s[0]===sideOf(f))[2]})`;
+const my=lat=>-Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*180/Math.PI;
+const PLACE=Object.fromEntries(D.places.map(p=>[p.place,{...p,x:+p.lon,y:my(+p.lat)}])),ROUTE=Object.fromEntries(D.routes.map(r=>[r.route_id,r]));
+const WP={};D.waypoints.forEach(w=>(WP[w.route_id]??=[]).push(w));
+const old=r=>r.period.startsWith("pre-window"),when=p=>p.replace(/^pre-window \((.*)\)$/,"$1"),cite=s=>s.replaceAll(";",", ");
+const isPlan=w=>w.function.startsWith("Planned:");
+const sides=new Set(SIDES.map(s=>s[0]));let sel=null,V={k:10,x:0,y:0},shown=[],pays=[];
+SIDES.forEach(([k,n,c])=>{const l=el("label"),i=el("input"),s=el("i","sw");i.type="checkbox";i.checked=true;s.style.setProperty("--c",`var(${c})`);i.onchange=()=>{i.checked?sides.add(k):sides.delete(k);filter()};l.append(i,s,n);$("#sides").append(l)});
+const path=(a,z)=>a.map(r=>"M"+r.map(p=>p[0]+" "+my(p[1]).toFixed(2)).join("L")+z).join("");
+$("#land").setAttribute("d",path(D.basemap.land,"Z"));$("#states").setAttribute("d",path(D.basemap.lines,""));
+const VIEWS={"Mexico and US":[-123,-73,14,49.5],"Mexico":[-118,-86,14.5,33.5],"US border":[-118.5,-105,29.5,34.5],"Whole map":[-128,-64,-12,51]};
+Object.entries(VIEWS).forEach(([n,b])=>{const x=el("button","btn",n);x.onclick=()=>fit(b);$("#views").append(x)});
+const size=()=>{const b=$("#map").getBoundingClientRect();return[b.width||900,b.height||600]};
+function fit([a,b,c,d]){const[w,h]=size(),t=my(d),u=my(c);V.k=Math.min((w-50)/(b-a),(h-120)/(u-t));V.x=w/2-(a+b)/2*V.k;V.y=h/2+36-(t+u)/2*V.k;draw()}
+function zoom(f,px,py){const[w,h]=size();px??=w/2;py??=h/2;const k=Math.min(260,Math.max(5,V.k*f));V.x=px-(px-V.x)*k/V.k;V.y=py-(py-V.y)*k/V.k;V.k=k;draw()}
+const pos=p=>[PLACE[p].x*V.k+V.x,PLACE[p].y*V.k+V.y];
+function filter(){const per=$("#period").value,c=+$("#conf").value,ok=(r,f)=>(per==="all"||(per==="old")===old(r))&&RANK[r.confidence]>=c&&sides.has(sideOf(f));
+ shown=D.routes.filter(r=>ok(r,r.controlling_faction));pays=$("#pay").checked?D.payoffs.filter(p=>ok(p,p.paying_side)):[];
+ if(sel&&!(sel.route?shown.some(r=>r.route_id===sel.route):active().has(sel.place)))sel=null;draw();panel();table()}
+const active=()=>{const s=new Set();shown.forEach(r=>WP[r.route_id].forEach(w=>s.add(w.place)));pays.forEach(p=>PLACE[p.place]&&s.add(p.place));return s};
+function links(r){const g=new Map();WP[r.route_id].forEach(w=>{if(!g.has(w.sequence))g.set(w.sequence,[]);g.get(w.sequence).push(w)});
+ const a=[...g.entries()].sort((x,y)=>x[0]-y[0]).map(x=>x[1]),o=[];for(let i=1;i<a.length;i++)a[i-1].forEach(p=>a[i].forEach(q=>o.push([p.place,q.place,isPlan(q)])));return o}
+function near(){if(!sel)return null;const rs=sel.route?[sel.route]:shown.filter(r=>WP[r.route_id].some(w=>w.place===sel.place)).map(r=>r.route_id);
+ const ps=new Set(sel.place?[sel.place]:[]);rs.forEach(i=>WP[i].forEach(w=>ps.add(w.place)));return{rs:new Set(rs),ps}}
+let raf=0;function draw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+function render(){const[W,H]=size();$("#base").setAttribute("transform",`translate(${V.x} ${V.y}) scale(${V.k})`);
+ const E=$("#edges"),P=$("#points"),L=$("#labels"),hi=near(),focus=document.activeElement?.dataset?.place;[E,P,L].forEach(g=>g.replaceChildren());
+ const count={};[...shown].sort((a,b)=>(hi?.rs.has(a.route_id)||0)-(hi?.rs.has(b.route_id)||0)).forEach(r=>links(r).forEach(([a,b])=>{const key=[a,b].sort().join("|"),n=count[key]=(count[key]??-1)+1,[x1,y1]=pos(a),[x2,y2]=pos(b),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);if(len<3)return;
+  const f=(a<b?1:-1)*((n%2?-1:1)*(.1+Math.floor(n/2)*.13)),cx=(x1+x2)/2-dy*f,cy=(y1+y2)/2+dx*f,d=`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`,on=hi&&hi.rs.has(r.route_id),cls=hi?(on?" on":" off"):"",c=colorOf(r.controlling_faction);
+  E.append(sv("path",{d,class:"edge"+cls,stroke:c,"stroke-dasharray":DASH[r.confidence]}));
+  if(len>34){const mx=(x1+2*cx+x2)/4,m2=(y1+2*cy+y2)/4,an=Math.atan2(dy,dx)*180/Math.PI;E.append(sv("path",{d:"M-6 -5L6 0L-6 5Z",transform:`translate(${mx} ${m2}) rotate(${an})`,class:"arrow"+(hi&&!on?" off":""),fill:c}))}
+  const h=sv("path",{d,class:"hit"});h.append(sv("title",{},r.name));h.onclick=()=>pick({route:r.route_id});E.append(h)}));
+ const deg={},plan={};shown.forEach(r=>WP[r.route_id].forEach(w=>{deg[w.place]=(deg[w.place]||0)+1;plan[w.place]=(plan[w.place]??true)&&isPlan(w)}));
+ const np={};pays.forEach(p=>{if(PLACE[p.place])np[p.place]=(np[p.place]||0)+1});
+ const pri=p=>(hi?.ps.has(p)?100:0)+(deg[p]||0)+(np[p]?.5:0),list=[...active()].sort((a,b)=>pri(b)-pri(a)),box=[];
+ list.forEach(p=>{const[x,y]=pos(p);if(x<-20||y<-20||x>W+20||y>H+20)return;box.push([x-7,y-7,x+7,y+7])});
+ [...list].reverse().forEach(p=>{const[x,y]=pos(p);if(x<-20||y<-20||x>W+20||y>H+20)return;const q=PLACE[p],g=sv("g",{class:"pt"+(hi&&!hi.ps.has(p)?" off":""),transform:`translate(${x} ${y})`,tabindex:0,role:"button","aria-label":`${p}: ${deg[p]||0} routes, ${np[p]||0} payoff records`});g.dataset.place=p;
+  g.append(sv("circle",{r:13,class:"foc"}));if(sel?.place===p)g.append(sv("circle",{r:12,class:"ring"}));
+  g.append(q.precision==="city"?sv("circle",{r:5,class:plan[p]?"plan":"dot"}):sv("circle",{r:9,class:"area"}));
+  if(np[p])g.append(sv("rect",{x:3,y:-17,width:15,height:14,rx:3,class:"pay"}),sv("text",{x:10.5,y:-6.5,class:"pn"},np[p]));
+  g.append(sv("title",{},p));g.onclick=()=>pick({place:p});g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick({place:p})}};P.append(g);if(focus===p)g.focus()});
+ list.forEach(p=>{const[x,y]=pos(p);if(x<0||y<0||x>W||y>H||(hi&&!hi.ps.has(p)))return;const w=p.length*6.6+4,o=np[p]?20:11;
+  for(const[a,ax,ay]of[["start",x+o,y+4],["end",x-11,y+4],["middle",x,y+21],["middle",x,y-(np[p]?21:13)],["start",x+9,y+17],["end",x-9,y+17]]){const l=a==="start"?ax:a==="end"?ax-w:ax-w/2,b=[l,ay-11,l+w,ay+4];
+   if(b[0]<2||b[2]>W-2||box.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]))continue;box.push(b);L.append(sv("text",{x:ax,y:ay,class:"lb","text-anchor":a},p));break}})}
+function pick(s){const same=sel&&(s.route?sel.route===s.route:sel.place===s.place);sel=same?null:s;draw();panel();if(innerWidth<=980&&sel)$("#panel").scrollIntoView({block:"nearest"})}
+function routeItem(r,sub){const b=el("button","item"),s=el("i","sw"),t=el("span","",r.name);s.style.setProperty("--c",colorOf(r.controlling_faction));s.style.borderTopStyle={high:"solid",medium:"dashed",low:"dotted"}[r.confidence];t.append(el("small","",sub||`${when(r.period)} · ${r.status_in_sources}`));b.append(s,t);b.onclick=()=>pick({route:r.route_id});return b}
+function payItem(p){const li=el("li","",p.recipient);[`For: ${p.purpose}`,`Amount: ${p.amount}`,`${p.proof_level}, ${p.confidence} confidence · ${when(p.period)} · ${cite(p.source_ids)}`,p.note==="none"?"":p.note].filter(Boolean).forEach(x=>li.append(el("small","",x)));return li}
+function panel(){const p=$("#panel");p.replaceChildren();p.scrollTop=0;
+ if(!sel){p.append(el("h2","",`${shown.length} routes`),el("p","sub","Select a route, or select a place on the map."));shown.forEach(r=>p.append(routeItem(r)));
+  const loose=pays.filter(x=>!PLACE[x.place]);if(loose.length){p.append(el("h3","","Payoffs with no single place"));const u=el("ul");loose.forEach(x=>u.append(payItem(x)));p.append(u)}return}
+ const back=el("button","btn","All routes");back.onclick=()=>{sel=null;draw();panel()};p.append(back);
+ if(sel.route){const r=ROUTE[sel.route],w=WP[sel.route];p.append(el("h2","",r.name),el("p","sub",`${r.route_id} · ${when(r.period)}`));
+  const u=el("ul");[["Carried",`${r.cargo_type}, by ${r.mode}`],["Side",r.controlling_faction],["Proof",`${r.status_in_sources}, ${r.confidence} confidence`],["Sources",cite(r.source_ids)]].forEach(([a,b])=>u.append(el("li","",`${a}: ${b}`)));p.append(u,el("h3","","Places"));
+  const o=el("ol");w.forEach(x=>{const li=el("li");li.value=+x.sequence;const b=el("a","",x.place);b.href="#";b.onclick=e=>{e.preventDefault();pick({place:x.place})};li.append(b,el("small","",x.function));
+   if(x.roles_present!=="not stated")li.append(el("small","",`Roles: ${x.roles_present.replaceAll("-"," ").replaceAll(";",", ")}`));if(x.controlling_group!=="not stated")li.append(el("small","",`Control: ${x.controlling_group}`));
+   if(!x.payoff_recipient.startsWith("none"))li.append(el("small","",`Paid: ${x.payoff_recipient} (${x.payoff_amount})`));o.append(li)});p.append(o);
+  if(new Set(w.map(x=>x.sequence)).size<w.length)p.append(el("p","sub","Places that share a number have no stated order between them."));
+  const a=el("a","","Read the full summary in routes.md");a.href="routes.md";p.append(a)}
+ else{const q=PLACE[sel.place];p.append(el("h2","",q.place),el("p","sub",q.precision==="city"?q.country:`${q.country} · shown at an approximate point`));
+  const rs=shown.filter(r=>WP[r.route_id].some(w=>w.place===q.place));if(rs.length){p.append(el("h3","","Routes"));rs.forEach(r=>p.append(routeItem(r,WP[r.route_id].filter(w=>w.place===q.place).map(w=>w.function).join("; "))))}
+  const ps=pays.filter(x=>x.place===q.place);if(ps.length){p.append(el("h3","","Payoff records"));if(ps.some(x=>x.proof_level==="alleged"||x.proof_level==="reported"))p.append(el("p","sub","Alleged and reported payments haven't been proved."));const u=el("ul");ps.forEach(x=>u.append(payItem(x)));p.append(u)}}}
+function table(){const mk=(h,rows,cap)=>{const t=el("table"),r=el("tr");t.append(el("caption","",cap));h.forEach(x=>{const c=el("th","",x);c.scope="col";r.append(c)});t.append(r);rows.forEach(v=>{const tr=el("tr");v.forEach(x=>tr.append(el("td","",x)));t.append(tr)});return t};
+ $("#tableview").replaceChildren(mk(["Route","Step","Place","What happened there","Side","Period","Proof","Confidence","Sources"],shown.flatMap(r=>WP[r.route_id].map(w=>[r.name,w.sequence,w.place,w.function,r.controlling_faction,when(w.period),w.proof_level,w.confidence,cite(w.source_ids)])),"Waypoints"),
+ mk(["Place","Recipient","Purpose","Amount","Proof","Period","Confidence","Sources"],pays.map(p=>[p.place,p.recipient,p.purpose,p.amount,p.proof_level,when(p.period),p.confidence,cite(p.source_ids)]),"Payoff records"))}
+$("#period").onchange=$("#conf").onchange=$("#pay").onchange=filter;
+$("#view").onclick=e=>{const t=$("#tableview").hidden;$("#tableview").hidden=!t;$("#mapview").hidden=t;e.target.textContent=t?"Show as map":"Show as table";e.target.setAttribute("aria-pressed",t);if(!t)draw()};
+$("#zin").onclick=()=>zoom(1.5);$("#zout").onclick=()=>zoom(1/1.5);
+const M=$("#map"),pt=new Map();let moved=0;const at=e=>{const b=M.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+M.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),...at(e))},{passive:false});
+M.addEventListener("pointerdown",e=>{pt.set(e.pointerId,at(e));moved=0});
+addEventListener("pointermove",e=>{if(!pt.has(e.pointerId))return;const a=pt.get(e.pointerId),b=at(e);moved+=Math.hypot(b[0]-a[0],b[1]-a[1]);
+ if(pt.size===2){const o=[...pt].find(x=>x[0]!==e.pointerId)[1],d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(b[0]-o[0],b[1]-o[1]);if(d0>5)zoom(d1/d0,(b[0]+o[0])/2,(b[1]+o[1])/2)}
+ else if(moved>4){M.classList.add("drag");V.x+=b[0]-a[0];V.y+=b[1]-a[1];draw()}pt.set(e.pointerId,b)});
+["pointerup","pointercancel"].forEach(t=>addEventListener(t,e=>{pt.delete(e.pointerId);M.classList.remove("drag")}));
+M.addEventListener("click",e=>{if(moved>6)e.stopPropagation()},true);
+M.addEventListener("keydown",e=>{const s={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]}[e.key];if(s){e.preventDefault();V.x+=s[0];V.y+=s[1];draw()}else if(e.key==="+"||e.key==="=")zoom(1.4);else if(e.key==="-")zoom(1/1.4)});
+let first=true;new ResizeObserver(()=>{if(first&&size()[0]>50){first=false;fit(VIEWS["Mexico and US"])}else draw()}).observe(M);filter();
+</script>
+</body>
+</html>

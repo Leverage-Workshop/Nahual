@@ -1,0 +1,36 @@
+route_id,name,origin,destination,mode,cargo_type,period,controlling_faction,status_in_sources,confidence,source_ids
+RT-20,Culiacán to San Diego,Culiacán,San Diego,truck,cocaine; cash returning,2007-2020,Zambada,pleaded,high,S020;S029;S030;S102
+RT-21,Apatzingán to Tijuana,Apatzingán,Tijuana,truck,cocaine,seized 29 Nov 2017,Zambada,alleged,medium,S029;S102
+RT-22,Agua Prieta seizure,Agua Prieta,not stated,truck,cocaine,seized 11 Feb 2016,Zambada,alleged,medium,S029;S102
+RT-23,Nogales corridor,"Nogales, Sonora","Nogales, Arizona",truck,several drugs,2018-2023,Zambada,reported,medium,S031;S032;S101
+RT-24,South America to Chicago,Colombia / Ecuador / Venezuela / Peru / Panama / Costa Rica / Honduras / Guatemala,Chicago,"air, sea, road, and rail","cocaine, heroin, and other drugs",2008-2023,Chapitos,pleaded,high,S027;S028
+RT-25,Chemicals from China,China (off the map),Culiacán,air and sea,precursor chemicals,to 2023,Chapitos,alleged,low,S026;S074
+RT-26,US storage and wholesale hubs,Southern California / Phoenix / El Paso,New York / US East Coast,road,several drugs,2022,Chapitos,alleged,medium,S019;S026;S036
+RT-27,Ammunition to Otay Mesa,"Warren, Oregon",San Diego,truck,ammunition,seized 20 Nov 2020,Zambada,pleaded,high,S020;S030;S044;S102
+RT-28,Los Angeles cash collection,Los Angeles,Mexico (place not stated),money transfer,cash,2020-2022,shared,alleged,low,S041
+RT-29,Vancouver,Vancouver,not stated,not stated,fentanyl,2023,Chapitos,reported,low,S035
+RT-30,Culiacán to Seattle,Culiacán,Seattle,not stated,not stated,about 2019-2022,Zambada,reported,low,S059
+RT-31,Gulf of California,Culiacán,Los Angeles,not stated,not stated,about 2019-2022,Zambada,reported,low,S059
+RT-32,Puerto Peñasco to Sonoyta,Puerto Peñasco,Sonoyta,road,not stated,2020-2022,not stated,reported,low,S059;S083
+RT-33,Arizona ports of entry,"San Luis Río Colorado / Nogales, Sonora",not stated,road,several drugs,2023-2024,shared,reported,medium,S056
+RT-34,California ports of entry,Tijuana / Mexicali,San Diego,road,methamphetamine and fentanyl,2023-2024,shared,reported,medium,S056
+RT-35,"Juárez to El Paso, Chapitos",Ciudad Juárez,El Paso,road,not stated,2023-2024,Chapitos,reported,medium,S056;S026
+RT-36,Ports to Mexico City,Manzanillo,Mexico City,truck,drugs and precursor chemicals,2023-2024,shared,reported,medium,S056
+RT-37,"Juárez to El Paso, paid border official",Ciudad Juárez,El Paso,couriers,fentanyl; cash and weapons returning,2021-2022,Chapitos,pleaded,medium,S026;S098
+RT-38,Phones bought with drug cash,San Diego,Mazatlán / Culiacán,"parcel, road, and air",mobile phones,2022-2023,Chapitos,pleaded,medium,S026;S099
+RT-39,Altar to Caborca,Altar,Caborca,road,not stated,2020-2022,not stated,reported,low,S059;S083
+RT-40,Los Angeles parcels to other states,Los Angeles,Ohio / Michigan / Pennsylvania,commercial parcel carriers,fentanyl,2017-2021,Chapitos,alleged,low,S026
+RT-41,"Culiacán to Tijuana, Chapitos",Culiacán,Tijuana,not stated,fentanyl,2014-2023,Chapitos,alleged,low,S026
+RT-01,Central corridor,Mexico City,Ciudad Juárez,truck,cocaine,pre-window (1998-2008),Zambada,testified,medium,S011;S012
+RT-02,Pacific corridor,Mexico City,Sonora,truck,cocaine,pre-window (1998-2008),Zambada,testified,medium,S011;S012
+RT-03,Rail to US cities,Mexico City,Chicago / Los Angeles / New York,rail,cocaine,pre-window (about 1999-2003),Guzmán/federation,testified,high,S008;S013
+RT-04,Juárez to El Paso,Ciudad Juárez,El Paso,truck,cocaine and marijuana,pre-window (1999-2012),Guzmán/federation,testified,medium,S005;S008
+RT-05,Agua Prieta to Douglas,Agua Prieta,Douglas,tunnel,cocaine,pre-window (1987-1990),Guzmán/federation,testified,high,S008
+RT-06,Nogales tunnel,"Nogales, Sonora","Nogales, Arizona",tunnel,cocaine,pre-window (2013),Chapitos,pleaded,high,S027;S028
+RT-07,Hermosillo to Los Angeles,Hermosillo,Los Angeles,not stated,marijuana,pre-window (Jan 2014),Chapitos,pleaded,high,S027;S028
+RT-08,Cash south from Tijuana,Tijuana,Guadalajara / Mexico City,truck,cash,pre-window (2014-2015),Zambada,alleged,medium,S029;S102
+RT-10,Ecuador by sea,Colombia-Ecuador border,Pacific coast of Mexico,"truck, then boat",cocaine,pre-window (about 2007-2009),Guzmán/federation,testified,high,S008;S021
+RT-11,Pacific by semi-submersible,Colombia,Pacific coast of Mexico,vessel,cocaine,pre-window (2008),Guzmán/federation,testified,high,S002;S008
+RT-12,Ipiales flights,Belize,Ipiales,aircraft,cocaine,pre-window (2013-2014),Guzmán/federation,testified,high,S008;S017
+RT-13,Southern refuelling plan,Villahermosa / Chiapas,Culiacán,small aircraft,cocaine,pre-window (about 2007),Guzmán/federation,testified,low,S013
+RT-14,Coastal reception,Colombia,Guerrero / Chiapas / Jalisco / Culiacán / Quintana Roo,boat and plane,cocaine,pre-window (2001-2008),Guzmán/federation,testified,medium,S011

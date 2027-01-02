@@ -1,0 +1,65 @@
+role_id,title,spanish_term,function,tier,faction,reports_to,relationship_type,period,confidence,source_ids
+principal-leader,Principal leader,"líder principal, jefe",Leadership,1,Zambada,principal-leader@Chapitos,allied,2016-2024,medium,S027;S028;S001;S056
+principal-leader,Principal leader,"líder principal, jefe",Leadership,1,Chapitos,none,allied,2016-2024,medium,S027;S028;S026
+principal-leader,Principal leader,"líder principal, jefe",Leadership,1,Guzmán/federation,principal-leader@Zambada,allied,pre-window,medium,S009;S014;S048
+top-lieutenant,Top lieutenant,"mano derecha, licenciado, segundo al mando",Leadership,2,Zambada,principal-leader,commands,pre-window (to 2009),high,S013;S014;S018
+top-lieutenant,Top lieutenant,"mano derecha, licenciado, segundo al mando",Leadership,2,Zambada,principal-leader,commands,about 2021,low,S066
+top-lieutenant,Top lieutenant,"mano derecha, licenciado, segundo al mando",Leadership,2,Chapitos,principal-leader,commands,2016-2024,low,S026;S035
+top-lieutenant,Top lieutenant,"mano derecha, licenciado, segundo al mando",Leadership,2,Guzmán/federation,principal-leader,commands,pre-window (to 2015),high,S013;S015;S018;S055;S092
+secretary,Secretary or message office,"secretario, oficina",Communications,2,Guzmán/federation,principal-leader,commands,pre-window (2006-2014),high,S016;S017;S092
+secretary,Secretary or message office,"secretario, oficina",Communications,2,Guzmán/federation,principal-leader,commands,about 2016,low,S100
+plaza-boss,Plaza boss,"jefe de plaza, encargado",Territory,3,Zambada,principal-leader,commands,2021,medium,S031;S102
+plaza-boss,Plaza boss,"jefe de plaza, encargado",Territory,3,Chapitos,principal-leader,commands,2017-2024,low,S019
+plaza-boss,Plaza boss,"jefe de plaza, encargado",Territory,3,Guzmán/federation,principal-leader,commands,pre-window,medium,S012;S013
+regional-lieutenant,Regional or plaza lieutenant,"lugarteniente, jefe regional",Territory,4,Zambada,plaza-boss,commands,2021,medium,S031
+regional-lieutenant,Regional or plaza lieutenant,"lugarteniente, jefe regional",Territory,4,Zambada,principal-leader,commands,2016-2024,low,S060;S065;S066
+regional-lieutenant,Regional or plaza lieutenant,"lugarteniente, jefe regional",Territory,4,Chapitos,top-lieutenant,commands,2016-2024,low,S026
+regional-lieutenant,Regional or plaza lieutenant,"lugarteniente, jefe regional",Territory,4,Guzmán/federation,top-lieutenant,commands,pre-window (2007-2012),low,S005
+zone-boss,Production zone boss,"jefe de zona, «El Viejo»",Territory,4,Chapitos,principal-leader,commands,2022,low,S073;S074
+security-chief,Head of security and armed groups,"jefe de seguridad, jefe de sicarios",Security,3,Zambada,principal-leader,commands,2016-2020,medium,S037;S064;S066
+security-chief,Head of security and armed groups,"jefe de seguridad, jefe de sicarios",Security,3,Zambada,top-lieutenant,commands,pre-window (2008),medium,S014;S018
+security-chief,Head of security and armed groups,"jefe de seguridad, jefe de sicarios",Security,3,Chapitos,top-lieutenant,commands,2016-2024,low,S026;S035
+security-chief,Head of security and armed groups,"jefe de seguridad, jefe de sicarios",Security,3,Guzmán/federation,principal-leader,commands,pre-window,medium,S016;S090
+personal-guard,Personal guard,escolta,Security,5,Zambada,principal-leader,commands,2024,medium,S085
+personal-guard,Personal guard,escolta,Security,5,Chapitos,security-chief,commands,2016-2024,low,S047
+personal-guard,Personal guard,escolta,Security,5,Guzmán/federation,principal-leader,commands,pre-window,medium,S016
+gunman,Gunman,"sicario, pistolero",Security,6,Zambada,security-chief,commands,2016-2024,medium,S014;S064;S067
+gunman,Gunman,"sicario, pistolero",Security,6,Chapitos,security-chief,commands,2016-2024,low,S026;S035;S047
+gunman,Gunman,"sicario, pistolero",Security,6,Guzmán/federation,security-chief,commands,pre-window,medium,S012;S090
+lookout,Lookout,"puntero, halcón",Security,6,Zambada,regional-lieutenant,commands,2024,low,S058
+lookout,Lookout,"puntero, halcón",Security,6,Chapitos,zone-boss,commands,2022-2024,low,S058;S074
+official-liaison,Liaison to officials,enlace,Outside relations,4,Zambada,plaza-boss,commands,2023,low,S032
+official-liaison,Liaison to officials,enlace,Outside relations,4,Guzmán/federation,principal-leader,commands,pre-window,medium,S012;S013;S091
+paid-official,Paid official,funcionario en la nómina,Outside relations,5,Chapitos,plaza-boss,pays,2017-2024,low,S019;S097
+paid-official,Paid official,funcionario en la nómina,Outside relations,5,Chapitos,transport-coordinator,pays,2021-2022,medium,S026;S098
+paid-official,Paid official,funcionario en la nómina,Outside relations,5,Guzmán/federation,official-liaison,pays,pre-window,high,S012;S013;S023;S024
+transport-coordinator,Transport coordinator,coordinador de transporte,Logistics,3,Zambada,principal-leader,commands,to 2022,medium,S029;S030;S101;S102
+transport-coordinator,Transport coordinator,coordinador de transporte,Logistics,3,Zambada,principal-leader,commands,pre-window (2005-2014),medium,S042
+transport-coordinator,Transport coordinator,coordinador de transporte,Logistics,3,Chapitos,top-lieutenant,contracts,2021-2022,low,S026;S098
+warehouse-manager,Warehouse manager,encargado de bodega,Logistics,5,Zambada,transport-coordinator,commands,2020,medium,S030
+warehouse-manager,Warehouse manager,encargado de bodega,Logistics,5,Zambada,principal-leader,commands,pre-window (1998-2008),medium,S011
+transporter,Transporter,"chofer, piloto, mensajero",Logistics,6,Zambada,transport-coordinator,commands,2020,high,S020;S029;S030
+transporter,Transporter,"chofer, piloto, mensajero",Logistics,6,Chapitos,transport-coordinator,contracts,2021-2022,medium,S098
+transporter,Transporter,"chofer, piloto, mensajero",Logistics,6,Guzmán/federation,top-lieutenant,commands,pre-window,medium,S011;S016
+communications-engineer,Communications engineer,ingeniero de comunicaciones,Communications,4,Guzmán/federation,principal-leader,contracts,pre-window (2009-2012),high,S008;S094;S095
+accountant,Accountant,contador,Finance,4,Zambada,principal-leader,commands,pre-window (from 1987),medium,S011
+accountant,Accountant,contador,Finance,4,Guzmán/federation,top-lieutenant,commands,pre-window (2014),medium,S015;S021;S055
+paymaster,Paymaster or cashier,"pagador, encargado de nómina",Finance,5,Chapitos,principal-leader,commands,2024,low,S089
+paymaster,Paymaster or cashier,"pagador, encargado de nómina",Finance,5,Guzmán/federation,principal-leader,commands,pre-window (2012),medium,S093
+money-launderer,Money launderer,"lavador, operador financiero",Finance,5,shared,principal-leader@Zambada,contracts,2016-2024,medium,S036;S038
+money-launderer,Money launderer,"lavador, operador financiero",Finance,5,shared,top-lieutenant@Chapitos,contracts,2016-2024,medium,S026;S035;S036;S038
+money-launderer,Money launderer,"lavador, operador financiero",Finance,5,Chapitos,principal-leader,contracts,2022-2023,medium,S026;S099
+purchasing-agent,Purchasing agent,"comprador, compradora",Supply,5,Guzmán/federation,principal-leader,commands,pre-window (2012),medium,S093
+supply-broker,Independent broker,intermediario,Supply,5,shared,principal-leader@Chapitos,contracts,to 2023,low,S026;S075
+supply-broker,Independent broker,intermediario,Supply,5,Guzmán/federation,principal-leader,contracts,pre-window (2011),medium,S096
+licensed-producer,Licensed producer,"productor, cocinero",Supply,5,Chapitos,principal-leader,contracts,to 2023,medium,S026;S045;S100
+licensed-producer,Licensed producer,"productor, cocinero",Supply,5,Chapitos,zone-boss,contracts,2022,medium,S074
+weapons-supplier,Weapons supplier,proveedor de armas,Supply,5,Zambada,transport-coordinator,contracts,2020,high,S020
+weapons-supplier,Weapons supplier,proveedor de armas,Supply,5,Chapitos,top-lieutenant,contracts,2021-2022,low,S026;S098
+lawyer-messenger,Lawyer as messenger,abogado,Communications,4,Zambada,principal-leader,contracts,2024,medium,S085
+lawyer-messenger,Lawyer as messenger,abogado,Communications,4,Chapitos,principal-leader,contracts,2023,low,S070
+lawyer-messenger,Lawyer as messenger,abogado,Communications,4,Guzmán/federation,principal-leader,contracts,pre-window (2014-2015),medium,S015;S055
+recruiter,Recruiter (informal),"reclutador, enganchador",People,5,Chapitos,zone-boss,commands,2022-2024,low,S057;S058;S074
+distribution-cell,US distribution cell or wholesaler,"célula de distribución, mayorista",Logistics,5,Zambada,principal-leader,contracts,to 2024,medium,S004
+distribution-cell,US distribution cell or wholesaler,"célula de distribución, mayorista",Logistics,5,Chapitos,principal-leader,contracts,to 2023,high,S027;S028;S080
+allied-gang,Allied gang or group,grupo aliado,Outside relations,5,shared,principal-leader@Chapitos,allied,to 2023,low,S026

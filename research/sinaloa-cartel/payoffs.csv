@@ -1,0 +1,30 @@
+payoff_id,place,scope,recipient,purpose,amount,proof_level,period,paying_side,route_ids,confidence,source_ids,note
+PO-01,Mexico City,city,Federal prosecutor's plaza commander; federal highway police; judicial police director; municipal police director; homicide director; airport authorities,Protect shipments and leaders,"about 300,000 USD a month in total",testified,pre-window (to 2008),Zambada,RT-01;RT-02,medium,S012,none
+PO-02,Culiacán,state,Director of the state judicial police,"Warnings, and friendly commanders","30,000-50,000 USD a month",testified,pre-window (2000s),Zambada,none,medium,S013,"State-level, shown at the capital."
+PO-03,Culiacán,state,Federal prosecutor's commander for the state,"Warnings, and friendly commanders","50,000 USD a month, plus a bonus per load",testified,pre-window (2000s),Zambada,none,medium,S013,"State-level, shown at the capital."
+PO-04,no single place,federal,General in the defense ministry,Warnings of plans against the leaders,"50,000 USD a month",testified,pre-window (end of 2007),Zambada,none,medium,S013,none
+PO-05,Chilpancingo,city,Army general,Goodwill before a shipment,"100,000 USD once",testified,pre-window (about 2004),Zambada,none,medium,S012,none
+PO-06,no single place,national,All monthly payments on Zambada's side,not stated,"over 1 million USD a month, bonuses extra",testified,pre-window (2000s),Zambada,none,medium,S013,"A total, so don't add it to the others."
+PO-07,no single place,federal,"Senior official in the federal prosecutor's office, through a lawyer; an army general",Top-level protection,"about 500,000 USD each, given as examples",testified,pre-window (to 2008),Zambada,none,medium,S012,none
+PO-08,Ciudad Juárez,city,"Juárez Cartel, a rival group and not an official","""Tax"" for using the corridor",not stated,alleged,pre-window (before 2008),Guzmán/federation,RT-04,low,S005,none
+PO-10,no single place,federal,Secretary of public security,Protection and friendly postings,over 10 million USD from one partner,convicted,pre-window (2000s),Guzmán/federation,none,high,S023;S024,"The official was convicted in 2023. The amounts are testimony, and the verdict didn't fix them."
+PO-11,Morelos,state,State secretary of public security,Protection,"500,000 USD",testified,pre-window (2000s),Guzmán/federation,none,medium,S024,"State-level, shown at the capital."
+PO-12,Mexico City,city,Federal police unit at the airport,Protect shipments,"cash by the suitcase, total not stated",testified,pre-window (2000s),Guzmán/federation,none,medium,S023,none
+PO-13,Colombia-Ecuador border,area,"Army captain, Ecuador",Move loads inland,"100 USD per kg, such as 600,000 for one load",testified,pre-window (2008-2009),Guzmán/federation,RT-10,medium,S021,none
+PO-14,Guayaquil,country,"Navy, Ecuador (rank not stated)",Information that protected departures,"200,000 USD",testified,pre-window (2008-2009),Guzmán/federation,RT-10,medium,S021,Place on the map is the departure area.
+PO-20,Culiacán,state,"Deputy attorney general, state prosecutor's office","Protection from arrest, and warnings","200,000 pesos a month (10,893 USD)",alleged,2021-2024,Chapitos,none,low,S019;S097,On the photographed list.
+PO-21,Culiacán,state,"Head of investigative police, state prosecutor's office","Let shipments pass, warrants against rivals, releases","300,000 pesos a month (16,670 USD)",alleged,2017-2024,Chapitos,none,low,S019;S097,On the list. Two people held the post in turn.
+PO-22,Culiacán,state,"Deputy director and a commander, state police","Non-interference, postings, warnings","100,000 pesos a month (5,450 USD)",alleged,2012-2024,Chapitos,none,low,S019;S097,On the list.
+PO-23,Culiacán,city,"Senior commander, municipal police","Access to officers, cars, and radios","30,000 pesos a month personally; about 41,000 USD with 40 or more officers",alleged,2018-2024,Chapitos,none,low,S019;S097,On the list.
+PO-24,Culiacán,state,State secretary of public security,Warnings of raids,"over 100,000 USD a month",alleged,2023-2024,Chapitos,none,low,S019;S097,Not on the list.
+PO-25,Culiacán,city,Mayor of Culiacán,Non-interference,"over 10,000 USD a month",alleged,from June 2022,Chapitos,none,low,S019;S097,Not on the list.
+PO-26,no single place,corridor,Law enforcement between Culiacán and Tijuana (agency and rank not stated),Safe passage,not stated,alleged,to 2023,Chapitos,RT-41,low,S026,A leader is quoted saying they would be paid. Payment itself isn't alleged.
+PO-30,Caborca,city,Municipal police,Protection and warnings,"20,000 pesos a week",reported,Aug 2020,not stated,RT-39,low,S083,"Terms agreed, not payment confirmed."
+PO-31,Caborca,city,State police,Protection and warnings,"25,000 pesos a week",reported,Aug 2020,not stated,RT-39,low,S083,"Terms agreed, not payment confirmed."
+PO-32,Caborca,city,"""Cajoneros"", force not identified",Protection and warnings,"30,000 pesos a week",reported,Aug 2020,not stated,RT-39,low,S083,"Terms agreed, not payment confirmed."
+PO-33,Caborca,city,National Guard,Protection and warnings,"40,000 pesos every two weeks",reported,Aug 2020,not stated,RT-39,low,S083,"Terms agreed, not payment confirmed."
+PO-34,Caborca,city,"Presumed military commander, not identified",Operations against a rival cell,"60,000 pesos a week",reported,Aug 2020,not stated,RT-39,low,S083,"Terms agreed, not payment confirmed."
+PO-35,Mexicali,city,Municipal police patrols,Escort for an associate,not stated,reported,June 2024,Zambada,RT-30,low,S086,The escort is reported. Payment is my inference.
+PO-36,Zapopan,city,Police patrol cars,Protection,"20,000 pesos per car every two weeks",reported,pre-window (about 2012-2013),not stated,none,medium,S084,Paid by the Coronel family's cell.
+PO-37,El Paso,city,US border official (rank not stated),Let one smuggler cross freely,not stated,pleaded,2021-2022,Chapitos,RT-37,medium,S026;S098,The smuggler pleaded guilty. Neither filing names the official's port.
+PO-38,Ipiales,city,Airport officials,Let cargo through the airport,not stated,testified,pre-window (2013-2014),Guzmán/federation,RT-12,medium,S008,none
